@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Documento HTML5 -->
+<html lang="pt-br"> <!-- Página em português -->
+<head>
+<meta charset="UTF-8"> <!-- Acentos funcionando -->
+<title>Projeto 2 - Gerador de Senhas</title> <!-- Título da aba -->
+<style>
+  /* CSS da página do Projeto 2 */
+  body {
+    background: #F8F8F9; /* Fundo clarinho */
+    color: #111439; /* Cor do texto */
+    font-family: Arial, sans-serif;
+    padding: 20px; /* Espaço nas bordas */
+  }
+  div {
+    background: #111439; /* Fundo azul do cartão */
+    color: #ffffff; /* Texto branco */
+    padding: 20px;
+    border-radius: 15px; /* Cantos arredondados */
+  }
+  a {
+    color: #111439;
+    text-decoration: none; /* Tira o sublinhado */
+    font-weight: bold;
+  }
+  pre {
+    background: #ffffff; /* Fundo branco da caixa do código */
+    color: #111439;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto; /* Barra de rolagem se o código for grande */
+  }
+  </style>
+</head>
+<body>
+  <!-- Botão voltar para a página principal -->
+  <a href="ComJS2.html">← Voltar</a>
+
+  <div>
+<h2>Projeto 2 - Gerador de Senhas</h2>
+<p>Criei um gerador de senhas utilizando python.<br>
+ O programa cria uma senha forte e aleatória com<br>
+ letras maiúsculas, minúsculas, números e caracteres<br>
+ especiais, do tamanho que o usuário escolher.</p>
+
+<!-- Aqui dentro está o código Python do projeto -->
+<pre>
+# Importa a biblioteca random, pra escolher letras aleatórias
+import random
+# Importa a biblioteca string, que já tem as letras e números prontos
+import string
+# Mostra o título do programa
+print("Gerador de Senhas")
+# Pergunta pro usuário quantas letras a senha vai ter
+tamanho = int(input("Quantas letras a senha terá? "))
+# Guarda todas as letras maiúsculas A-Z
+letras_maiusculas = string.ascii_uppercase
+# Guarda todas as letras minúsculas a-z
+letras_minusculas = string.ascii_lowercase
+# Guarda todos os números 0-9
+numeros = string.digits
+# Guarda os símbolos que podem usar na senha
+simbolos = "!@#$%&"
+
+# Junta tudo em uma única lista de caracteres possíveis
+todos = letras_maiusculas + letras_minusculas + numeros + simbolos
+
+# Começa com a senha vazia
+senha = ""
+# Repete o tamanho que o usuário escolheu
+for i in range(tamanho):
+    # A cada volta, escolhe um caractere aleatório e junta na senha
+    senha += random.choice(todos)
+# Mostra a senha pronta pro usuário
+print("Sua senha é:", senha)
+</pre>
+  </div>
+</body>
+</html>
