@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Documento HTML5 -->
+<html lang="pt-br"> <!-- Página em português -->
+<head>
+<meta charset="UTF-8"> <!-- Acentos funcionando -->
+<title>Key Security</title> <!-- Título da aba -->
+<style>
+  /* CSS da página do Projeto 1 */
+  body { font-family: sans-serif; background: #111; color: white; padding: 20px; } /* Fundo escuro e texto branco */
+  pre { background: #222; padding: 15px; border-radius: 10px; overflow-x: auto; color: #7CFFB2; } /* Caixa onde fica o código Python, verde claro */
+  a { color: #7CFFB2; } /* Cor do link Voltar */
+</style>
+</head>
+<body>
+
+<!-- Botão voltar para a página principal -->
+<a href="ComJS2.html">← Voltar</a>
+<h1>🔒 KEY SECURITY</h1> <!-- Nome do projeto -->
+<p>Verificador de força de senha em Python.</p> <!-- Explicação curta -->
+
+<!-- Aqui dentro está o código Python do projeto -->
+<pre>
+# Mostra o título do programa
+print("=== KEY SECURITY ===")
+# Pede a senha pro usuário digitar
+senha = input("Sua senha: ")
+# Começa com 0 pontos
+pontos = 0
+# Lista vazia pra guardar o que faltou na senha
+erros = []
+# Verifica se a senha tem 8 ou mais caracteres
+if len(senha) >= 8:
+    pontos += 1 # Ganha 1 ponto
+else:
+    erros.append("Ter pelo menos 8 caracteres") # Se não tiver, guarda o erro
+# Verifica se tem letra maiúscula
+if any(c.isupper() for c in senha):
+    pontos += 1
+else:
+    erros.append("Ter uma letra maiúscula")
+# Verifica se tem letra minúscula
+if any(c.islower() for c in senha):
+    pontos += 1
+else:
+    erros.append("Ter uma letra minúscula")
+# Verifica se tem número
+if any(c.isdigit() for c in senha):
+    pontos += 1
+else:
+    erros.append("Ter um número")
+# Verifica se tem caractere especial (não é letra nem número)
+if any(not c.isalnum() for c in senha):
+    pontos += 1
+else:
+    erros.append("Ter um caractere especial")
+# Mostra quantos pontos a senha fez, de 0 a 5
+print(f"\nPontuação: {pontos}/5")
+# Se fez 5 pontos, é forte
+if pontos == 5:
+    print("Senha forte!🔒")
+# Se fez 3 ou 4, é média
+elif pontos >= 3:
+    print("Senha Média!⚠️")
+# Se fez menos que 3, é fraca
+else:
+    print("Senha Fraca!❌")
+# Se faltou alguma coisa, mostra o que faltou
+if erros:
+    print("\nFaltou:", ",".join(erros))
+</pre>
+
+</body>
+                                </html>
