@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!-- DOCTYPE diz pro navegador que isso é um documento HTML5 -->
+<html lang="pt-br"> <!-- lang="pt-br" diz que o site é em português -->
+<head>
+ <meta charset="UTF-8"> <!-- charset UTF-8 faz os acentos aparecerem certo -->
+  <title>Meu Portfólio</title> <!-- Título que aparece na aba do navegador -->
+<style>
+  /* CSS: aqui é toda a parte visual do site */
+
+  html{
+    scroll-behavior: smooth; /* Faz a rolagem da página ser suave quando clica em Contato */
+  }
+  body {
+  background: #F8F8F9; /* Cor de fundo da página, cinza bem clarinho */
+  color:  #ffffff; /* Cor padrão do texto */
+}
+  header {
+    text-align: center; /* Centraliza tudo que está no cabeçalho */
+    padding: 30px 0 10px 0; /* Espaço em cima e embaixo do cabeçalho */
+  }
+  header img {
+    width: 160px; /* Largura da foto */
+    height: 160px; /* Altura da foto */
+    border-radius: 50%; /* Deixa a foto redonda */
+    border: 4px solid #111439; /* Borda azul escura em volta da foto */
+    object-fit: cover; /* Faz a foto preencher o círculo sem distorcer */
+  }
+  h1 {
+   font-size: 60px; /* Tamanho do nome Antônio */
+    color: #111439; /* Cor azul escura do nome */
+    text-align: center; /* Centraliza o nome */
+    margin: 10px 0 0 0; /* Espaço em cima do nome */
+ }
+  header p {
+    color: #111439; /* Cor do texto "Estudante..." */
+    text-align: center;
+    font-size: 20px; /* Tamanho desse texto */
+    font-weight: bold; /* Deixa em negrito */
+    margin-top: 5px;
+  }
+  a{
+    color: #ffffff;
+    text-decoration: none; /* Tira o sublinhado dos links */
+  }
+  nav a {
+    color: #111439;
+    font-weight: bold;
+    margin: 0 10px; /* Espaço entre os links do menu */
+  }
+  nav {
+   margin-bottom: 70px; /* Espaço embaixo do menu */
+  }
+  nav button {
+    background: #111439; /* Fundo dos botões Sobre Mim / Projetos */
+    color: #ffffff;
+    border: none; /* Tira a borda padrão do botão */
+    padding: 10px 20px; /* Espaço dentro do botão */
+    border-radius: 50px; /* Deixa o botão arredondado */
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer; /* Vira mãozinha quando passa o mouse */
+    margin: 0 5px;
+  }
+  
+  .card {
+    background: #111439; /* Fundo azul dos cartões */
+    padding: 20px;
+    border-radius: 15px; /* Cantos arredondados do cartão */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Sombra embaixo do cartão */
+    margin-bottom: 20px; /* Espaço entre um cartão e outro */
+  }
+  section a {
+    color: #00E5FF; /* Cor dos links dentro das seções, azul neon */
+    text-decoration: underline;
+    font-weight: bold;
+  }
+  section a:hover {
+    color: #7CFFB2; /* Cor quando passa o mouse por cima, verde */
+  }
+  .barra {
+    background: #ddd; /* Fundo cinza da barra de habilidade */
+    border-radius: 20px;
+    height: 22px; /* Altura da barra */
+    margin-bottom: 15px;
+    overflow: hidden; /* Esconde o que passar da borda arredondada */
+  }
+  .preenchimento {
+    transition: width 4s ease; /* Animação da barra enchendo em 4 segundos */
+    height: 100%;
+    background: #00E5FF; /* Cor do preenchimento da barra */
+    border-radius: 20px;
+    text-align: right;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 22px;
+    padding-right: 8px;
+    box-sizing: border-box;
+  }
+  html { scroll-behavior: smooth; }
+  .btn-topo {
+    background: #111439;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .btn-wpp, .btn-insta, .btn-tiktok {
+    display: inline-block; /* Deixa os 3 botões um do lado do outro */
+    background: #00E5FF; /* Cor dos botões de contato */
+    color: #111439 !important;
+    padding: 10px 18px;
+    border-radius: 20px;
+    text-decoration: none !important;
+    margin-right: 10px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- CABEÇALHO: foto, nome e menu -->
+<header>
+  <img src="https://i.ibb.co/B5wKyK9r/IMG-20261008-231314.jpg" alt="Foto do Antônio"> <!-- Foto de perfil -->
+  <h1>Antônio</h1> <!-- Nome principal -->
+  <p>Estudante de curso tecnico de informática<br>
+  </p>
+  <!-- MENU: os botões chamam a função mostrar() do JavaScript -->
+  <nav>
+    <button onclick="mostrar('sobre')">Sobre Mim</button> <!-- Mostra só a seção Sobre -->
+    <button onclick="mostrar('projetos')">projetos</button> <!-- Mostra só a seção Projetos -->
+    <a href="#contato" class="btn-topo">Contato</a> <!-- Desce até a seção de contato -->
+  </nav>
+</header>
+
+<!-- SEÇÃO SOBRE MIM -->
+<section id="sobre">
+  <div class="card">
+    <h2>Sobre Mim</h2>
+    <p>Sou aluno na EEEP Elsa Maria Porto Costa Lima<br>
+    e faço curso integrado em informática, tenho 16 <br>
+    anos e estou utilizando Html e Css para realizar <br>
+    este portifólio.
+    </p>
+    <h2>Minhas Habilidades</h2>
+    <!-- Cada habilidade tem um texto + uma barra -->
+    <p>HTML</p>
+    <!-- data-valor é o valor final que o JavaScript vai colocar na barra -->
+    <div class="barra"><div class="preenchimento" data-valor="45" style="width: 60%;">45%</div></div>
+    
+    <p>CSS</p>
+    <div class="barra"><div class="preenchimento" data-valor="40" style="width: 45%;">30%</div></div>
+   
+    <p>PYTHON</p>
+    <div class="barra"><div class="preenchimento" data-valor="57" style="width: 80%;">57%</div></div>
+    
+    <p>JAVASCRIPT</p>
+    <div class="barra"><div class="preenchimento" data-valor="20" style="width: 20%;">20%</div></div>
+    
+  </div>
+</section>
+  
+<!-- SEÇÃO PROJETOS -->
+<section id="projetos">
+  <div class="card">
+    <h2>Olá, eu sou o Antônio!</h2>
+    <!-- Aqui aparece o texto digitando sozinho, tipo "Desenvolvedor Web" -->
+    <h3><span id="digitando"></span>|</h3>
+    <h2>Meus Projetos</h2>
+    <!-- Link que abre a página do Projeto 1 -->
+    <h3><a href="projeto1.html">Projeto 1</a></h3>
+    <p>Criei um verificador de senhas utilizando <br>
+      python. Esse verificador analisa alguns <br>
+      critérios como: letra maiúscula, minúscula<br>
+      caractere especial, etc. Ao analisar a senha<br>
+      o código análisa e devolve uma resposta, mostrando<br>
+      se sua senha é fraca, intermediária ou forte.</p>
+  </div>
+  <div class="card">
+    <!-- Link que abre a página do Projeto 2 -->
+    <h3><a href="projeto2.html">Projeto 2 </a></h3>
+<p>Criei um gerador de senhas utilizando python.<br>
+ O programa cria uma  senha forte e aleatória com<br>
+ letras maiúsculas,minúsculas,números e caracteres<br>
+ especiais, do tamanho que o usuário escolher.</p>
+  </div>
+
+</section>
+
+<!-- SEÇÃO CONTATO -->
+<section id="contato">
+  <div class="card">
+    <h2>Contato</h2>
+    <p>Me chama no wpp ou insta!</p>
+    <!-- Botão do WhatsApp, abre o WhatsApp com mensagem pronta -->
+    <a href="https://api.whatsapp.com/send?phone=5588981613674&text=Oi%20Antônio!%20Vim%20pelo%20seu%20portfólio!" target="_blank" class="btn-wpp">WhatsApp</a>
+    <!-- Botão do Instagram, abre o perfil -->
+    <a href="https://www.instagram.com/antonio_zx/" target="_blank" class="btn-insta">Instagram</a>
+    <!-- Botão do TikTok, abre o perfil -->
+    <a href="https://www.tiktok.com/@antonio.xxj" target="_blank" class="btn-tiktok">TikTok</a>
+  </div>
+</section>
+
+<script>
+  // Função que mostra só uma seção e esconde as outras (menos contato)
+  function mostrar(id){
+    document.querySelectorAll('section:not(#contato)').forEach(s => s.style.display= 'none'); // Esconde todas as seções
+    document.getElementById(id).style.display = 'block'; // Mostra só a que foi clicada
+  }
+  mostrar('sobre'); // Quando abre o site, começa mostrando Sobre Mim
+
+  // Lista de frases que vão aparecer digitando
+  const frases = ["Desenvolvedor Web", "Estudante", "Futuro Programador"];
+  let i = 0; // Qual frase está sendo mostrada
+  let j = 0; // Quantas letras já foram digitadas
+  let apagando = false; // Se está digitando ou apagando
+  
+// Função do efeito de máquina de escrever
+function digitar() {
+  let atual = frases[i] // Pega a frase atual
+  let texto = document.getElementById("digitando"); // Pega onde o texto vai aparecer
+
+  if (!apagando) { // Se não está apagando, vai digitando
+    j++;
+    texto.innerHTML = atual.slice(0, j); // Mostra só até a letra j
+    if (j == atual.length) { // Se terminou a frase
+      apagando = true; // Começa a apagar
+      setTimeout(digitar, 1500); // Espera 1,5s antes de apagar
+      return;
+    }
+  } else { // Se está apagando
+    j --;
+    texto.innerHTML = atual.slice(0, j);
+    if (j == 0) { // Se apagou tudo
+      apagando = false; // Volta a digitar
+      i++; // Vai pra próxima frase
+      if (i == frases.length) i = 0; // Se acabou as frases, volta pra primeira
+    }
+  }
+  setTimeout(digitar, 100); // Espera 100ms e repete
+}
+// Animação das barras de habilidades
+document.querySelectorAll(' .preenchimento').forEach(barra => {
+  setTimeout(() => {
+    barra.style.width = barra.getAttribute('data-valor') + '%'; // Coloca a largura final da barra
+  }, 500); // Espera 0,5s depois que a página abre
+    });
+  digitar(); // Começa o efeito de digitar
+</script>
+</body>
+</html>
